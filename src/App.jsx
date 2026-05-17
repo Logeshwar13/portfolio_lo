@@ -8,7 +8,7 @@ import {
 import {
   SiPython, SiJavascript, SiCplusplus,
   SiTensorflow, SiReact, SiTailwindcss,
-  SiMongodb, SiDocker, SiAmazonaws, SiGithub
+  SiMongodb, SiDocker, SiGithub
 } from "react-icons/si";
 
 /* ─── Typing Effect Hook ─────────────────────────────────────── */
@@ -249,17 +249,28 @@ function GlassCard({ children, style = {}, tilt = false }) {
     ref.current.style.transform = "perspective(600px) rotateY(0deg) rotateX(0deg) scale(1)";
   };
   return (
-    <div ref={ref} onMouseMove={handleMove} onMouseLeave={handleLeave}
+    <motion.div 
+      ref={ref} 
+      onMouseMove={handleMove} 
+      onMouseLeave={handleLeave}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5 }}
+      whileHover={{ 
+        boxShadow: "0 8px 30px rgba(99,102,241,0.15)",
+        borderColor: "rgba(99,102,241,0.3)"
+      }}
       style={{
         background: "rgba(255,255,255,0.04)",
         border: "1px solid rgba(255,255,255,0.08)",
         borderRadius: 16,
         backdropFilter: "blur(12px)",
-        transition: "transform 0.15s ease, box-shadow 0.3s ease",
+        transition: "all 0.3s ease",
         ...style
       }}>
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -392,46 +403,46 @@ function Hero() {
 /* ─── About ──────────────────────────────────────────────────── */
 function About() {
   return (
-    <Section id="about" style={{ maxWidth: 900, margin: "0 auto", padding: "6rem 2rem" }}>
+    <Section id="about" style={{ maxWidth: 1000, margin: "0 auto", padding: "6rem 2rem" }}>
       <SectionTitle>About Me</SectionTitle>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 32 }}>
-        <GlassCard style={{ padding: "2rem" }}>
-          <div style={{ fontSize: 36, marginBottom: 16 }}>🤖</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 24, alignItems: "stretch" }}>
+        <GlassCard style={{ padding: "2rem", display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 36, marginBottom: 16, color: "#6366f1" }}><FiCode/></div>
           <h3 style={{
             fontFamily: "'Poppins',sans-serif", color: "#e2e8f0",
             fontWeight: 600, fontSize: 18, margin: "0 0 12px"
           }}>Who I Am</h3>
           <p style={{
             fontFamily: "'Inter',sans-serif", color: "#94a3b8",
-            lineHeight: 1.8, fontSize: 14, margin: 0
+            lineHeight: 1.8, fontSize: 14, margin: 0, flex: 1
           }}>
             I'm a passionate B.Tech student specializing in Artificial Intelligence and Data Science.
             I love building intelligent systems that bridge the gap between data and meaningful outcomes.
           </p>
         </GlassCard>
-        <GlassCard style={{ padding: "2rem" }}>
-          <div style={{ fontSize: 36, marginBottom: 16 }}>⚡</div>
+        <GlassCard style={{ padding: "2rem", display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 36, marginBottom: 16, color: "#a855f7" }}><FiCpu/></div>
           <h3 style={{
             fontFamily: "'Poppins',sans-serif", color: "#e2e8f0",
             fontWeight: 600, fontSize: 18, margin: "0 0 12px"
           }}>What I Do</h3>
           <p style={{
             fontFamily: "'Inter',sans-serif", color: "#94a3b8",
-            lineHeight: 1.8, fontSize: 14, margin: 0
+            lineHeight: 1.8, fontSize: 14, margin: 0, flex: 1
           }}>
             I work on Machine Learning, Deep Learning, NLP, and RAG-based architectures.
             I enjoy solving complex problems with scalable, production-ready AI solutions.
           </p>
         </GlassCard>
-        <GlassCard style={{ padding: "2rem" }}>
-          <div style={{ fontSize: 36, marginBottom: 16 }}>🎯</div>
+        <GlassCard style={{ padding: "2rem", display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 36, marginBottom: 16, color: "#ec4899" }}><FiDatabase/></div>
           <h3 style={{
             fontFamily: "'Poppins',sans-serif", color: "#e2e8f0",
             fontWeight: 600, fontSize: 18, margin: "0 0 12px"
           }}>My Goal</h3>
           <p style={{
             fontFamily: "'Inter',sans-serif", color: "#94a3b8",
-            lineHeight: 1.8, fontSize: 14, margin: 0
+            lineHeight: 1.8, fontSize: 14, margin: 0, flex: 1
           }}>
             To contribute to cutting-edge AI research and engineering, building systems
             that are not just smart — but genuinely useful and impactful in the real world.
@@ -464,7 +475,7 @@ const skillGroups = [
   {
     label: "Tools & Cloud", icon: <FiCloud/>,
     skills: [
-      { name: "AWS", icon: <SiAmazonaws/>, pct: 70, color: "#f97316" },
+      { name: "AWS", icon: <FiCloud/>, pct: 70, color: "#f97316" },
       { name: "Docker", icon: <SiDocker/>, pct: 65, color: "#0ea5e9" },
       { name: "GitHub", icon: <SiGithub/>, pct: 88, color: "#94a3b8" },
     ]
@@ -510,9 +521,9 @@ function SkillBar({ name, icon, pct, color }) {
 
 function Skills() {
   return (
-    <Section id="skills" style={{ maxWidth: 1100, margin: "0 auto", padding: "6rem 2rem" }}>
+    <Section id="skills" style={{ maxWidth: 1200, margin: "0 auto", padding: "6rem 2rem" }}>
       <SectionTitle>Skills</SectionTitle>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 24 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24, alignItems: "start" }}>
         {skillGroups.map(g => (
           <GlassCard key={g.label} style={{ padding: "1.5rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
@@ -537,35 +548,43 @@ const projects = [
     desc: "Cloud-Native Semantic Document Intelligence Platform using RAG. Enables intelligent document retrieval, semantic search, and knowledge extraction at scale.",
     tags: ["RAG","LLM","AWS","Python","Semantic Search"],
     color: "#6366f1",
-    emoji: "📄"
+    icon: <FiDatabase/>,
+    github: "https://github.com/Logeshwar13",
+    demo: "#"
   },
   {
     title: "AI Sentiment Analyzer",
     desc: "Real-time NLP pipeline that analyzes user sentiment from text data using fine-tuned transformer models with a React dashboard.",
     tags: ["NLP","HuggingFace","React","FastAPI"],
     color: "#a855f7",
-    emoji: "🧠"
+    icon: <FiCpu/>,
+    github: "https://github.com/Logeshwar13",
+    demo: "#"
   },
   {
     title: "Predictive Analytics Dashboard",
     desc: "ML-powered dashboard for forecasting trends using time-series models, deployed on AWS with interactive visualizations.",
     tags: ["ML","Time-Series","AWS","D3.js"],
     color: "#ec4899",
-    emoji: "📊"
+    icon: <FiCode/>,
+    github: "https://github.com/Logeshwar13",
+    demo: "#"
   },
   {
     title: "Smart Resume Screener",
     desc: "AI-powered resume screening tool that matches candidates to job descriptions using embedding similarity and LLM reasoning.",
     tags: ["LLM","Embeddings","Python","MongoDB"],
     color: "#14b8a6",
-    emoji: "🤖"
+    icon: <FiCloud/>,
+    github: "https://github.com/Logeshwar13",
+    demo: "#"
   },
 ];
 
 function ProjectCard({ project }) {
   return (
     <GlassCard tilt style={{ padding: "1.75rem", display: "flex", flexDirection: "column", height: "100%" }}>
-      <div style={{ fontSize: 36, marginBottom: 12 }}>{project.emoji}</div>
+      <div style={{ fontSize: 36, marginBottom: 12, color: project.color }}>{project.icon}</div>
       <div style={{
         width: 40, height: 3, background: project.color,
         borderRadius: 99, marginBottom: 16
@@ -590,22 +609,34 @@ function ProjectCard({ project }) {
         ))}
       </div>
       <div style={{ display: "flex", gap: 12 }}>
-        {[{ icon: <FiGithub/>, label: "GitHub" }, { icon: <FiExternalLink/>, label: "Demo" }].map(b => (
-          <button key={b.label}
-            style={{
-              flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
-              gap: 6, padding: "8px 0", borderRadius: 8,
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#94a3b8", fontSize: 13,
-              fontFamily: "'Poppins',sans-serif", cursor: "pointer",
-              transition: "all 0.2s"
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background=`${project.color}22`; e.currentTarget.style.color=project.color; }}
-            onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.05)"; e.currentTarget.style.color="#94a3b8"; }}>
-            {b.icon} {b.label}
-          </button>
-        ))}
+        <a href={project.github} target="_blank" rel="noopener noreferrer"
+          style={{
+            flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+            gap: 6, padding: "8px 0", borderRadius: 8,
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            color: "#94a3b8", fontSize: 13,
+            fontFamily: "'Poppins',sans-serif", cursor: "pointer",
+            transition: "all 0.2s", textDecoration: "none"
+          }}
+          onMouseEnter={e => { e.currentTarget.style.background=`${project.color}22`; e.currentTarget.style.color=project.color; }}
+          onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.05)"; e.currentTarget.style.color="#94a3b8"; }}>
+          <FiGithub/> GitHub
+        </a>
+        <a href={project.demo} target="_blank" rel="noopener noreferrer"
+          style={{
+            flex: 1, display: "flex", alignItems: "center", justifyContent: "center",
+            gap: 6, padding: "8px 0", borderRadius: 8,
+            background: "rgba(255,255,255,0.05)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            color: "#94a3b8", fontSize: 13,
+            fontFamily: "'Poppins',sans-serif", cursor: "pointer",
+            transition: "all 0.2s", textDecoration: "none"
+          }}
+          onMouseEnter={e => { e.currentTarget.style.background=`${project.color}22`; e.currentTarget.style.color=project.color; }}
+          onMouseLeave={e => { e.currentTarget.style.background="rgba(255,255,255,0.05)"; e.currentTarget.style.color="#94a3b8"; }}>
+          <FiExternalLink/> Demo
+        </a>
       </div>
     </GlassCard>
   );
@@ -613,9 +644,9 @@ function ProjectCard({ project }) {
 
 function Projects() {
   return (
-    <Section id="projects" style={{ maxWidth: 1100, margin: "0 auto", padding: "6rem 2rem" }}>
+    <Section id="projects" style={{ maxWidth: 1200, margin: "0 auto", padding: "6rem 2rem" }}>
       <SectionTitle>Projects</SectionTitle>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 24 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 24, alignItems: "stretch" }}>
         {projects.map(p => <ProjectCard key={p.title} project={p}/>)}
       </div>
     </Section>
@@ -624,29 +655,46 @@ function Projects() {
 
 /* ─── Experience ─────────────────────────────────────────────── */
 const experiences = [
-  { icon: "🎓", title: "Class Representative", org: "B.Tech AI & DS", desc: "Bridging communication between students and faculty, coordinating academic events, and managing class logistics." },
-  { icon: "🔧", title: "Technical Team Member", org: "College Events", desc: "Handled WiFi infrastructure, AV setup, and screening coordination for college-level technical and cultural events." },
-  { icon: "☁️", title: "AWS Community Event", org: "Participant", desc: "Attended AWS community cloud computing sessions, gaining hands-on exposure to cloud-native architectures and services." },
-  { icon: "🌿", title: "NSS Volunteer", org: "National Service Scheme", desc: "Actively participated in social service initiatives and community development activities through NSS." },
+  { icon: <FiCode/>, title: "Class Representative", org: "B.Tech AI & DS", desc: "Bridging communication between students and faculty, coordinating academic events, and managing class logistics." },
+  { icon: <FiCpu/>, title: "Technical Team Member", org: "College Events", desc: "Handled WiFi infrastructure, AV setup, and screening coordination for college-level technical and cultural events." },
+  { icon: <FiCloud/>, title: "AWS Community Event", org: "Participant", desc: "Attended AWS community cloud computing sessions, gaining hands-on exposure to cloud-native architectures and services." },
+  { icon: <FiDatabase/>, title: "NSS Volunteer", org: "National Service Scheme", desc: "Actively participated in social service initiatives and community development activities through NSS." },
 ];
 
 function Experience() {
   return (
-    <Section id="experience" style={{ maxWidth: 800, margin: "0 auto", padding: "6rem 2rem" }}>
+    <Section id="experience" style={{ maxWidth: 900, margin: "0 auto", padding: "6rem 2rem" }}>
       <SectionTitle>Experience & Activities</SectionTitle>
       <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
         {experiences.map((e, i) => (
-          <div key={e.title} style={{ display: "flex", gap: 20 }}>
+          <motion.div 
+            key={e.title} 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1, duration: 0.5 }}
+            style={{ display: "flex", gap: 20 }}>
             {/* Timeline */}
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 40, flexShrink: 0 }}>
-              <div style={{
-                width: 40, height: 40, borderRadius: "50%",
-                background: "rgba(99,102,241,0.15)",
-                border: "1.5px solid rgba(99,102,241,0.4)",
-                display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, flexShrink: 0
-              }}>{e.icon}</div>
+              <motion.div 
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 + 0.2, type: "spring", stiffness: 200 }}
+                style={{
+                  width: 40, height: 40, borderRadius: "50%",
+                  background: "rgba(99,102,241,0.15)",
+                  border: "1.5px solid rgba(99,102,241,0.4)",
+                  display: "flex", alignItems: "center", justifyContent: "center", 
+                  fontSize: 18, flexShrink: 0, color: "#818cf8"
+                }}>{e.icon}</motion.div>
               {i < experiences.length - 1 && (
-                <div style={{ width: 1.5, flex: 1, minHeight: 24, background: "rgba(99,102,241,0.2)", margin: "6px 0" }}/>
+                <motion.div 
+                  initial={{ height: 0 }}
+                  whileInView={{ height: "100%" }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 + 0.3, duration: 0.4 }}
+                  style={{ width: 1.5, flex: 1, minHeight: 24, background: "rgba(99,102,241,0.2)", margin: "6px 0" }}/>
               )}
             </div>
             <GlassCard style={{ padding: "1.25rem 1.5rem", marginBottom: 16, flex: 1 }}>
@@ -654,7 +702,7 @@ function Experience() {
               <p style={{ color: "#818cf8", fontSize: 12, fontFamily: "'Poppins',sans-serif", fontWeight: 500, margin: "0 0 8px", textTransform: "uppercase", letterSpacing: "0.08em" }}>{e.org}</p>
               <p style={{ color: "#94a3b8", fontSize: 13, lineHeight: 1.7, margin: 0, fontFamily: "'Inter',sans-serif" }}>{e.desc}</p>
             </GlassCard>
-          </div>
+          </motion.div>
         ))}
       </div>
     </Section>
@@ -669,9 +717,9 @@ function Contact() {
   const submit = e => { e.preventDefault(); setSent(true); };
 
   const socials = [
-    { icon: <FiMail size={20}/>, label: "logeshwar@example.com", href: "mailto:logeshwar@example.com" },
-    { icon: <FiLinkedin size={20}/>, label: "linkedin.com/in/logeshwar", href: "#" },
-    { icon: <FiGithub size={20}/>, label: "github.com/logeshwar", href: "#" },
+    { icon: <FiMail size={20}/>, label: "logeshwarofficialmail@gmail.com", href: "mailto:logeshwarofficialmail@gmail.com" },
+    { icon: <FiLinkedin size={20}/>, label: "linkedin.com/in/logeshwar-r", href: "https://www.linkedin.com/in/logeshwar-r" },
+    { icon: <FiGithub size={20}/>, label: "github.com/Logeshwar13", href: "https://github.com/Logeshwar13" },
   ];
 
   const inp = {
@@ -694,7 +742,7 @@ function Contact() {
             Let's build something great together!
           </p>
           {socials.map(s => (
-            <a key={s.label} href={s.href}
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
               style={{
                 display: "flex", alignItems: "center", gap: 14,
                 padding: "12px 16px", borderRadius: 10, marginBottom: 12,
@@ -715,7 +763,13 @@ function Contact() {
         <GlassCard style={{ padding: "1.75rem" }}>
           {sent ? (
             <div style={{ textAlign: "center", padding: "2rem 0" }}>
-              <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
+              <motion.div 
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200 }}
+                style={{ fontSize: 48, marginBottom: 16, color: "#22c55e" }}>
+                <FiSend/>
+              </motion.div>
               <h3 style={{ color: "#e2e8f0", fontFamily: "'Poppins',sans-serif", fontWeight: 600 }}>Message Sent!</h3>
               <p style={{ color: "#94a3b8", fontFamily: "'Inter',sans-serif", fontSize: 14 }}>I'll get back to you soon.</p>
             </div>
@@ -763,7 +817,7 @@ function Footer() {
       padding: "2rem", textAlign: "center"
     }}>
       <p style={{ color: "#475569", fontFamily: "'Poppins',sans-serif", fontSize: 13, margin: 0 }}>
-        © {new Date().getFullYear()} <span style={{ color: "#818cf8", fontWeight: 600 }}>LOGESHWAR R</span>. Built with React & Framer Motion.
+        © {new Date().getFullYear()} <span style={{ color: "#818cf8", fontWeight: 600 }}>LOGESHWAR R</span>. Built with love and knowledge.
       </p>
     </footer>
   );
@@ -806,15 +860,11 @@ function Loader({ onDone }) {
 }
 
 /* ─── Root App ───────────────────────────────────────────────── */
-export default function App() {
+function App() {
   const [loading, setLoading] = useState(true);
 
   return (
     <>
-      {/* Fonts */}
-      <link rel="preconnect" href="https://fonts.googleapis.com"/>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap"/>
-
       <style>{`
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
@@ -868,3 +918,5 @@ export default function App() {
     </>
   );
 }
+
+export default App;
